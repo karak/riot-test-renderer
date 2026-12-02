@@ -5,6 +5,7 @@ import Simulate, { FireEvent } from '../Simulate';
 import findList from '../utils/dom/findList';
 import { toHTML, toJSON } from '../transform';
 import map from '../utils/dom/map';
+import { WeakWrapper as ExtendedWeakWrapper } from './index';
 
 export default class WeakWrapper {
   private readonly elements = lazy(() => toArray(this.nodeList));
@@ -50,8 +51,10 @@ export default class WeakWrapper {
     return this.nodeList.length;
   }
 
-  find(selector: string) {
-    return new WeakWrapper(findList(selector, this.nodeList));
+  find(selector: string): ExtendedWeakWrapper {
+    return new WeakWrapper(
+      findList(selector, this.nodeList)
+    ) as ExtendedWeakWrapper;
   }
 
   /**
