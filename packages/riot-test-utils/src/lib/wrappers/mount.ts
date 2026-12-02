@@ -41,7 +41,11 @@ function mount<
   const renderer = new TestRenderer();
   (renderer.render as Function).apply(renderer, arguments);
   const tag = renderer.getMountedInstance();
-  return new RiotWrapperImpl<TOpts, TRefs, TTags>(tag!);
+  return new RiotWrapperImpl<TOpts, TRefs, TTags>(tag!) as RiotWrapper<
+    TOpts,
+    TRefs,
+    TTags
+  >;
 }
 
 export default mount;
